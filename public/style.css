@@ -1,0 +1,103 @@
+/* Reset box sizing so padding and borders do not break widths */
+* {
+  box-sizing: border-box;
+}
+
+/* Base page typography and background */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Centered card layout for LinkVault */
+.container {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #1e293b;
+  border-radius: 12px;
+}
+
+/* Add-bookmark form row */
+.add-form {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 0.9fr auto;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.add-form input,
+button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  font-size: 14px;
+}
+
+.add-form input {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+button {
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+}
+
+/* Saved bookmarks list */
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.link-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #0f172a;
+  border-radius: 8px;
+}
+
+/* Dim completed reading items slightly */
+.link-item.is-read .meta a {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.meta a {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.category,
+.status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #334155;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions form:last-child button {
+  background: #dc2626;
+}

@@ -13,6 +13,9 @@ import { fileURLToPath } from 'url';
 // Import your PostgreSQL pool and connection helper (ES modules require the .js extension).
 import { pool, testConnection } from './models/pool.js';
 
+// Import the CRUD router containing POST /links, toggle, and delete handlers.
+import linksRouter from './routes/links.js';
+
 // Convert this file's module URL into a normal filesystem path.
 const __filename = fileURLToPath(import.meta.url);
 
@@ -40,14 +43,17 @@ app.use(express.json());
 // Serve static files (style.css, script.js, images) from the public/ folder.
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Quick home route: reads saved links from PostgreSQL and shows a simple status/page.
+// Mount the modular bookmark CRUD routes after middleware so req.body is already parsed.
+app.use('/', linksRouter);
+
+// Home route: fetches saved links from PostgreSQL and renders views/index.ejs.
 app.get('/', async (req, res) => {
   try {
     // Query the links table ordered newest-first using parameterized SQL.
     const result = await pool.query('SELECT * FROM links ORDER BY created_at DESC');
 
-    // Send a quick JSON/text check if views/index.ejs isn't ready yet, or render EJS once present.
-    res.send(`LinkVault is running. Saved links count: ${result.rows.length}`);
+    // Render views/index.ejs and pass the rows array as `links`.
+    res.render('index', { links: result.rows });
   } catch (err) {
     // Log the real error in PowerShell for debugging.
     console.error('Error loading links:', err.message);
