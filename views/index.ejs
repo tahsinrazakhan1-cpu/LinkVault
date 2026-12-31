@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkVault</title>
+  <!-- Load your static stylesheet from public/style.css -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>LinkVault</h1>
+    <p>Saved bookmarks: <strong><%= links.length %></strong></p>
+
+    <!-- Add Bookmark Form: sends POST /links with form-encoded body -->
+    <form action="/links" method="POST" class="add-form">
+      <input type="text" name="title" placeholder="Title (e.g., MDN Docs)" required />
+      <input type="text" name="url" placeholder="URL (e.g., developer.mozilla.org)" required />
+      <input type="text" name="category" placeholder="Category (e.g., docs)" />
+      <button type="submit">Save Link</button>
+    </form>
+
+    <% if (links.length === 0) { %>
+      <p class="empty">No links saved yet. Add your first one above.</p>
+    <% } else { %>
+      <ul class="link-list">
+        <!-- Loop through every PostgreSQL row passed from server.js -->
+        <% links.forEach((link) => { %>
+          <li class="link-item <%= link.is_read ? 'is-read' : '' %>">
+            <div class="meta">
+              <!-- rel="noopener noreferrer" protects against tabnabbing on external links -->
+              <a href="<%= link.url %>" target="_blank" rel="noopener noreferrer">
+                <%= link.title %>
+              </a>
+              <span class="category"><%= link.category %></span>
+              <span class="status"><%= link.is_read ? 'Read' : 'Unread' %></span>
+            </div>
+
+            <div class="actions">
+              <!-- Toggle read/unread status -->
+              <form action="/links/<%= link.id %>/toggle" method="POST">
+                <button type="submit">
+                  <%= link.is_read ? 'Mark Unread' : 'Mark Read' %>
+                </button>
+              </form>
+
+              <!-- Delete bookmark -->
+              <form action="/links/<%= link.id %>/delete" method="POST">
+                <button type="submit">Delete</button>
+              </form>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>
